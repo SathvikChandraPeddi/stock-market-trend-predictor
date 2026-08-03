@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Stock Market Trend Predictor</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <h2>AI Stock Predictor</h2>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Stock Selection</h3>
+                <div class="custom-select">
+                    <select id="stock-selector">
+                        <option value="AAPL">AAPL - Apple Inc.</option>
+                        <option value="TSLA">TSLA - Tesla Inc.</option>
+                        <option value="NVDA">NVDA - NVIDIA Corp.</option>
+                        <option value="MSFT">MSFT - Microsoft</option>
+                        <option value="GOOGL">GOOGL - Alphabet</option>
+                        <option value="AMZN">AMZN - Amazon</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Project Info</h3>
+                <p class="sidebar-text">
+                    This dashboard uses a pre-trained LSTM (Long Short-Term Memory) neural network to forecast stock prices using historical trading data.
+                </p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <header class="topbar glass-panel">
+                <h1 id="dashboard-title">Dashboard Home</h1>
+                <div id="loading-indicator" class="hidden">Updating Data...</div>
+            </header>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid">
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-title">Current Price</div>
+                    <div class="kpi-value" id="kpi-current">--</div>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-title">Highest Price</div>
+                    <div class="kpi-value" id="kpi-highest">--</div>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-title">Lowest Price</div>
+                    <div class="kpi-value" id="kpi-lowest">--</div>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-title">Average Price</div>
+                    <div class="kpi-value" id="kpi-average">--</div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-container glass-panel">
+                    <h3>Historical Data (1Y)</h3>
+                    <div id="historical-chart" class="plotly-chart"></div>
+                </div>
+                <div class="chart-container glass-panel">
+                    <h3>LSTM Prediction (Actual vs Predicted)</h3>
+                    <div id="prediction-chart" class="plotly-chart"></div>
+                </div>
+            </section>
+
+            <!-- Lower Section: Forecast and Insights -->
+            <section class="lower-section">
+                <!-- AI Insight -->
+                <div class="insight-panel glass-panel">
+                    <h3>AI Insight</h3>
+                    <div class="insight-content">
+                        <p id="ai-insight-text">Loading insights...</p>
+                    </div>
+                </div>
+
+                <!-- Metrics -->
+                <div class="metrics-panel glass-panel">
+                    <h3>Model Performance</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <span class="metric-label">RMSE</span>
+                            <span class="metric-value" id="metric-rmse">--</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">MAE</span>
+                            <span class="metric-value" id="metric-mae">--</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Train Loss</span>
+                            <span class="metric-value" id="metric-train">--</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Val Loss</span>
+                            <span class="metric-value" id="metric-val">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
